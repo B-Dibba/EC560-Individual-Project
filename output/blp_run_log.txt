@@ -1,0 +1,324 @@
+=================================================================
+EC560 Final Project: BLP Demand + Merger Simulation
+=================================================================
+
+Data loaded: 36,420 rows | 8,476 markets | 12 carriers
+Carriers: ['AA', 'AS', 'B6', 'DL', 'F9', 'G4', 'HA', 'NK', 'SY', 'UA', 'WN', 'XP']
+
+Share sums: min=0.2000, max=0.5000
+All share checks PASSED.
+
+Instruments in data:
+  demand_instruments0: mean=289.9895, std=68.2098, nonzero=100.0%
+  demand_instruments1: mean=0.9603, std=1.2824, nonzero=58.6%
+  demand_instruments2: mean=0.1958, std=0.2625, nonzero=53.1%
+  demand_instruments3: mean=88746.3676, std=31808.8999, nonzero=100.0%
+  demand_instruments4: mean=27.3399, std=12.5112, nonzero=100.0%
+  demand_instruments5: mean=0.5640, std=0.4959, nonzero=56.4%
+
+Dropped instruments 3, 4 & 5:
+  inst3 (Hausman-sq): collinear with inst0 after market FE demeaning
+  inst4 & inst5: market-level, absorbed by market FEs
+Using instruments 0-2: Hausman-price, Diff-IV, Rival-avg-nonstop.
+  1 endogenous variable (prices) + 3 instruments = 2 overidentifying
+  restrictions. GMM is exactly/over-identified. ✓
+
+Clustering IDs set to market_ids (cluster-robust SEs by route).
+
+X1 (linear, mean utility): prices + frac_nonstop + C(firm_ids) + Absorb[C(market_ids)]
+X2 (random coefficient):   prices
+
+Integration: Halton, 50 draws, seed=42
+
+Building BLP problem...
+Initializing the problem ...
+Absorbing demand-side fixed effects ...
+Initialized the problem after 00:00:05.
+
+Dimensions:
+================================================
+ T      N     F     I      K1    K2    MD    ED 
+----  -----  ---  ------  ----  ----  ----  ----
+8476  36420  12   423800   13    1     15    1  
+================================================
+
+Formulations:
+===================================================================================================================================================================================================================================
+       Column Indices:           0          1              2               3               4               5               6               7               8               9               10              11              12      
+-----------------------------  ------  ------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------
+ X1: Linear Characteristics    prices  frac_nonstop  firm_ids['AS']  firm_ids['B6']  firm_ids['DL']  firm_ids['F9']  firm_ids['G4']  firm_ids['HA']  firm_ids['NK']  firm_ids['SY']  firm_ids['UA']  firm_ids['WN']  firm_ids['XP']
+X2: Nonlinear Characteristics  prices                                                                                                                                                                                              
+===================================================================================================================================================================================================================================
+Dimensions:
+================================================
+ T      N     F     I      K1    K2    MD    ED 
+----  -----  ---  ------  ----  ----  ----  ----
+8476  36420  12   423800   13    1     15    1  
+================================================
+
+Formulations:
+===================================================================================================================================================================================================================================
+       Column Indices:           0          1              2               3               4               5               6               7               8               9               10              11              12      
+-----------------------------  ------  ------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------  --------------
+ X1: Linear Characteristics    prices  frac_nonstop  firm_ids['AS']  firm_ids['B6']  firm_ids['DL']  firm_ids['F9']  firm_ids['G4']  firm_ids['HA']  firm_ids['NK']  firm_ids['SY']  firm_ids['UA']  firm_ids['WN']  firm_ids['XP']
+X2: Nonlinear Characteristics  prices                                                                                                                                                                                              
+===================================================================================================================================================================================================================================
+
+Solving BLP model...
+Expected time: 20-60 minutes. Progress shown below.
+
+Solving the problem ...
+
+Nonlinear Coefficient Initial Values:
+=====================
+Sigma:     prices    
+------  -------------
+prices  +5.000000E-02
+=====================
+
+Nonlinear Coefficient Lower Bounds:
+=====================
+Sigma:     prices    
+------  -------------
+prices  +0.000000E+00
+=====================
+
+Nonlinear Coefficient Upper Bounds:
+=====================
+Sigma:     prices    
+------  -------------
+prices  +3.000000E+00
+=====================
+
+Starting optimization ...
+
+
+At least one error was encountered. As long as the optimization routine does not get stuck at values of theta that give rise to errors, this is not necessarily a problem. If the errors persist or seem to be impacting the optimization results, consider setting an error punishment or following any of the other suggestions below:
+The fixed point computation of delta failed to converge. This problem can sometimes be mitigated by increasing the maximum number of fixed point iterations, increasing the fixed point tolerance, choosing more reasonable initial parameter values, setting more conservative parameter or share bounds, or using different iteration or optimization configurations.
+
+GMM   Computation  Optimization   Objective   Fixed Point  Contraction  Clipped    Objective      Objective      Projected                 
+Step     Time       Iterations   Evaluations  Iterations   Evaluations  Shares       Value       Improvement   Gradient Norm      Theta    
+----  -----------  ------------  -----------  -----------  -----------  -------  -------------  -------------  -------------  -------------
+ 1     00:00:11         0             1         130154       398235        0     +8.374025E+02                 +4.060331E+04  +5.000000E-02
+ 1     00:00:03         0             2            0          8476         0     +1.686457E+02  +6.687567E+02  +0.000000E+00  +0.000000E+00
+
+Optimization completed after 00:00:14.
+Computing the Hessian and estimating standard errors ...
+Computed results after 00:00:11.
+
+Problem Results Summary:
+===============================================================================================
+GMM     Objective      Projected       Reduced     Clipped  Weighting Matrix  Covariance Matrix
+Step      Value      Gradient Norm     Hessian     Shares   Condition Number  Condition Number 
+----  -------------  -------------  -------------  -------  ----------------  -----------------
+ 1    +1.686457E+02  +0.000000E+00  +0.000000E+00     0      +2.964129E+11      +6.246271E+07  
+===============================================================================================
+
+Cumulative Statistics:
+===========================================================================
+Computation  Optimizer  Optimization   Objective   Fixed Point  Contraction
+   Time      Converged   Iterations   Evaluations  Iterations   Evaluations
+-----------  ---------  ------------  -----------  -----------  -----------
+ 00:00:25       Yes          1             3         130154       415187   
+===========================================================================
+
+Nonlinear Coefficient Estimates (Robust SEs Adjusted for 8476 Clusters in Parentheses):
+=======================
+Sigma:      prices     
+------  ---------------
+prices   +0.000000E+00 
+        (+3.544829E-01)
+=======================
+
+Beta Estimates (Robust SEs Adjusted for 8476 Clusters in Parentheses):
+===========================================================================================================================================================================================================================
+    prices        frac_nonstop    firm_ids['AS']   firm_ids['B6']   firm_ids['DL']   firm_ids['F9']   firm_ids['G4']   firm_ids['HA']   firm_ids['NK']   firm_ids['SY']   firm_ids['UA']   firm_ids['WN']   firm_ids['XP'] 
+---------------  ---------------  ---------------  ---------------  ---------------  ---------------  ---------------  ---------------  ---------------  ---------------  ---------------  ---------------  ---------------
+ -1.728877E-03    +3.534158E+00    -1.398293E+00    -2.284641E+00    +1.850623E-02    -1.901083E+00    -2.096265E+00    -3.643576E+00    -1.905900E+00    -3.290091E+00    -4.586008E-01    -1.034600E-01    -2.419847E+00 
+(+9.028171E-04)  (+2.323191E-02)  (+5.176479E-02)  (+8.353666E-02)  (+4.134985E-02)  (+2.535550E-01)  (+3.771041E-01)  (+8.483276E-02)  (+1.466148E-01)  (+1.387385E-01)  (+1.599352E-02)  (+4.516086E-02)  (+5.393444E-01)
+===========================================================================================================================================================================================================================
+
+Saved: C:\Users\dibba\OneDrive\Desktop\University of Oregon\2nd Year\Theory of IO\EC560-Individual-Project\output\blp_results.txt
+
+=================================================================
+KEY PARAMETERS
+=================================================================
+
+beta vector shape: (13, 1)
+Full beta values:  [-1.72887690e-03  3.53415792e+00 -1.39829330e+00 -2.28464057e+00
+  1.85062323e-02 -1.90108311e+00 -2.09626509e+00 -3.64357630e+00
+ -1.90590046e+00 -3.29009054e+00 -4.58600839e-01 -1.03459997e-01
+ -2.41984730e+00]
+Full beta SEs:     [0.00090282 0.02323191 0.05176479 0.08353666 0.04134985 0.25355501
+ 0.37710411 0.08483276 0.14661484 0.1387385  0.01599352 0.04516086
+ 0.53934445]
+sigma shape: (1, 1)
+sigma value: [0.]
+
+  Mean price coeff (alpha_bar): -0.001729  (SE=0.000903, t=-1.91)
+  frac_nonstop coeff (beta):    3.534158  (SE=0.023232)
+  RC std dev (sigma_alpha):     0.0000  (SE=0.3545, t=0.00)
+  sigma significant (|t|>1.96): marginal/no
+
+  SIGN CHECK PASSED: alpha_bar < 0 (downward-sloping demand)
+
+=================================================================
+PRICE ELASTICITIES
+=================================================================
+Computing own-price elasticities via analytical formula
+(ε_jj = α_bar × p_j × (1 − s_j); used because σ_alpha is at lower bound)
+
+Own-Price Elasticity Summary (n=36,420 products):
+  Mean:              -0.4559
+  Median:            -0.4492
+  Std dev:           0.1730
+  10th percentile:   -0.6455
+  25th percentile:   -0.5400
+  75th percentile:   -0.3660
+  90th percentile:   -0.2402
+  |e| > 1 (elastic): 0.9%
+
+  Literature: Berry, Carnall & Spiller (2006): -2.5 to -3.5
+  Literature: Ciliberto & Tamer (2009):         -2.0 to -4.0
+
+Carrier-Level Own-Price Elasticities:
+carrier  n_routes  avg_price  avg_share  mean_elas
+     DL      7650     348.67    0.09519    -0.5437
+     HA       817     306.38    0.03014    -0.5110
+     UA      7592     321.28    0.07486    -0.5108
+     AS      2116     317.34    0.07986    -0.5043
+     AA      7997     309.56    0.11019    -0.4741
+     B6       938     250.66    0.04121    -0.4171
+     WN      5043     259.41    0.09365    -0.4058
+     SY       207     188.67    0.04776    -0.3120
+     NK      1387     129.20    0.02916    -0.2176
+     F9      2007     120.36    0.02382    -0.2035
+     XP        61      80.42    0.12637    -0.1228
+     G4       605      81.81    0.17946    -0.1151
+
+Overall mean own-price elasticity: -0.4559
+Saved: output/blp_carrier_elasticities.csv
+Saved: output/blp_product_results.csv
+
+=================================================================
+MERGER SIMULATION: JetBlue (B6) × Spirit Airlines (NK)
+=================================================================
+
+B6 routes:      938
+NK routes:      1,387
+Overlap routes: 393  (41.9% of B6, 28.3% of NK)
+
+Average fares and shares in overlap markets:
+            prices  shares
+firm_ids                  
+B6        251.6478   0.040
+NK        127.3363   0.037
+
+Step 1: Recovering pre-merger marginal costs (analytical Bertrand FOC)...
+  Note: 36096 products have c < 0 (high share / low price carriers — G4, XP) → floored at $1.
+  Cost range: $1.00 – $1724.52
+  Mean cost:  $2.17
+  Markup range: $25.87 – $839.81  (all positive: True)
+
+Step 2: Updating ownership (NK products → B6)...
+  1387 NK products re-assigned to B6
+  Distinct firms pre-merger:  12
+  Distinct firms post-merger: 11
+
+Step 3: Solving for post-merger prices...
+  (Nash-in-prices contraction mapping — may take several minutes)
+
+Solving for equilibrium prices ...
+Finished after 00:00:05.
+
+
+  Post-merger prices computed successfully.
+  Price range post-merger: $579.41 – $2305.09
+
+Step 4: Computing consumer surplus changes...
+Computing consumer surpluses with the equation that assumes away nonlinear income effects ...
+Finished after 00:00:02.
+
+Computing consumer surpluses with the equation that assumes away nonlinear income effects ...
+Finished after 00:00:02.
+
+
+=======================================================
+  CS method: compute_consumer_surpluses(prices=post_prices)
+
+  Route Overlap Summary:
+    Overlap markets: 393  (41.9% of B6, 28.3% of NK)
+
+  Price Changes — OVERLAP Markets:
+    B6:              $+358.96 mean  $+376.97 median
+    NK:              $+480.18 mean  $+481.72 median
+    Rivals:          $+337.63 mean  $+335.91 median
+    B6+NK combined:  $+419.57 mean
+
+  Price Changes — ALL Routes:
+    B6 all routes:   $+354.03
+    NK all routes:   $+464.06
+    All products:    $+328.30
+    % with increase: 100.0%
+
+  Consumer Surplus (ΔCS per unit market size):
+    All markets mean:          -103.215834
+    Overlap markets mean:      -124.419144
+    % all markets harmed:      100.0%
+    % overlap markets harmed:  100.0%
+=======================================================
+
+Step 6: Sample B6↔NK diversion ratios (up to 5 overlap markets)...
+Computing diversion ratios with respect to prices ...
+Finished after 00:00:01.
+
+  No B6-NK pair found in first overlap markets sampled.
+
+Saved: output/blp_merger_results.csv
+Saved: output/blp_merger_price_changes.csv
+Saved: output/blp_merger_cs.csv
+
+=================================================================
+SUMMARY FOR REPORT  —  COPY INTO TABLES 3, 4, 5
+=================================================================
+
+=== TABLE 3: BLP Demand Parameter Estimates ===
+  Mean price coeff (alpha_bar):  -0.001729  (SE=0.000903, t=-1.91)
+  frac_nonstop (beta):           3.534158  (SE=0.023232)
+  RC std dev (sigma_alpha):      0.0000  (SE=0.3545, t=0.00)
+  GMM Objective (Step 1):        see output/blp_results.txt
+  Optimizer converged:           Yes
+
+=== TABLE 4: Carrier Own-Price Elasticities (Analytical) ===
+carrier  n_routes  avg_price  avg_share  mean_elas
+     DL      7650     348.67    0.09519    -0.5437
+     HA       817     306.38    0.03014    -0.5110
+     UA      7592     321.28    0.07486    -0.5108
+     AS      2116     317.34    0.07986    -0.5043
+     AA      7997     309.56    0.11019    -0.4741
+     B6       938     250.66    0.04121    -0.4171
+     WN      5043     259.41    0.09365    -0.4058
+     SY       207     188.67    0.04776    -0.3120
+     NK      1387     129.20    0.02916    -0.2176
+     F9      2007     120.36    0.02382    -0.2035
+     XP        61      80.42    0.12637    -0.1228
+     G4       605      81.81    0.17946    -0.1151
+
+  Overall mean own-price elasticity: -0.4559
+  Formula: ε_jj = α_bar × p_j × (1 − s_j)
+  Note: analytical formula used because σ_alpha is at lower bound (0.01)
+
+=== TABLE 5: Merger Simulation Results ===
+  Overlap markets (B6 ∩ NK):       393
+  B6 mean price change (overlap):  $358.96
+  NK mean price change (overlap):  $480.18
+  B6+NK combined (overlap):        $419.57
+  Non-merging rivals (overlap):    $337.63
+  Mean ΔCS (overlap markets):      -124.419144
+  % overlap markets w/ ΔCS < 0:   100.0%
+
+  Reference: Gowrisankaran, Bruegge & Gross (2026) ~$2.6B annual harm
+=================================================================
+
+All outputs saved to: C:\Users\dibba\OneDrive\Desktop\University of Oregon\2nd Year\Theory of IO\EC560-Individual-Project\output
+DONE.
